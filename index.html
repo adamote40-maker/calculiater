@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>آلة حاسبة احترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen">
+
+    <div class="bg-slate-800 p-6 rounded-3xl shadow-2xl w-80 border border-slate-700">
+        <input type="text" id="display" readonly class="w-full bg-slate-950 text-white text-right text-3xl p-4 rounded-xl mb-4 border border-slate-700 outline-none">
+        
+        <div class="grid grid-cols-4 gap-2">
+            <button onclick="clearDisplay()" class="bg-red-500 hover:bg-red-600 p-4 rounded-xl text-white font-bold">C</button>
+            <button onclick="deleteLast()" class="bg-slate-600 hover:bg-slate-500 p-4 rounded-xl text-white">DEL</button>
+            <button onclick="calculatePower()" class="bg-slate-600 hover:bg-slate-500 p-4 rounded-xl text-white">x²</button>
+            <button onclick="calculateSqrt()" class="bg-slate-600 hover:bg-slate-500 p-4 rounded-xl text-white">√</button>
+            
+            <button onclick="appendToDisplay('7')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">7</button>
+            <button onclick="appendToDisplay('8')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">8</button>
+            <button onclick="appendToDisplay('9')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">9</button>
+            <button onclick="appendToDisplay('/')" class="bg-orange-500 hover:bg-orange-600 p-4 rounded-xl text-white">/</button>
+            
+            <button onclick="appendToDisplay('4')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">4</button>
+            <button onclick="appendToDisplay('5')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">5</button>
+            <button onclick="appendToDisplay('6')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">6</button>
+            <button onclick="appendToDisplay('*')" class="bg-orange-500 hover:bg-orange-600 p-4 rounded-xl text-white">x</button>
+            
+            <button onclick="appendToDisplay('1')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">1</button>
+            <button onclick="appendToDisplay('2')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">2</button>
+            <button onclick="appendToDisplay('3')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">3</button>
+            <button onclick="appendToDisplay('-')" class="bg-orange-500 hover:bg-orange-600 p-4 rounded-xl text-white">-</button>
+            
+            <button onclick="appendToDisplay('0')" class="col-span-2 bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">0</button>
+            <button onclick="appendToDisplay('.')" class="bg-slate-700 hover:bg-slate-600 p-4 rounded-xl text-white">.</button>
+            <button onclick="appendToDisplay('+')" class="bg-orange-500 hover:bg-orange-600 p-4 rounded-xl text-white">+</button>
+            
+            <button onclick="calculate()" class="col-span-4 bg-blue-600 hover:bg-blue-700 p-4 rounded-xl text-white font-bold text-xl">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        function appendToDisplay(input) { display.value += input; }
+        function clearDisplay() { display.value = ""; }
+        function deleteLast() { display.value = display.value.slice(0, -1); }
+        
+        function calculate() {
+            try { 
+                let result = eval(display.value);
+                // النتيجة كتكون بحد أقصى رقمان بعد الفاصلة
+                display.value = Number.isInteger(result) ? result : parseFloat(result.toFixed(2));
+            }
+            catch { display.value = "Error"; }
+        }
+
+        function calculateSqrt() {
+            try { 
+                let res = Math.sqrt(eval(display.value));
+                display.value = parseFloat(res.toFixed(2));
+            }
+            catch { display.value = "Error"; }
+        }
+
+        function calculatePower() {
+            try { 
+                let res = Math.pow(eval(display.value), 2);
+                display.value = parseFloat(res.toFixed(2));
+            }
+            catch { display.value = "Error"; }
+        }
+    </script>
+</body>
+</html>
